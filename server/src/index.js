@@ -1,24 +1,12 @@
 require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-const productsRouter = require('./routes/products');
+const app = require('./app');
 
-const app = express();
+if (!process.env.JWT_SECRET) {
+    console.error('FATAL: JWT_SECRET environment variable is required');
+    process.exit(1);
+}
+
 const PORT = process.env.PORT || 3000;
-
-
-app.use(cors());
-app.use(express.json());
-
-app.get('/health', (req, res) => {
-    res.json({ status: 'ok' });
-});
-
-app.get('/', (req, res) => {
-    res.json({ message: 'Mini Shop API' });
-});
-
-app.use('/products', productsRouter);
 
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
